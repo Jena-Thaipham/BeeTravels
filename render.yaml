@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: destination-v1
+    repo: https://github.com/Jena-Thaipham/BeeTravels
+    branch: main
+    rootDir: src/services/destination-v1
+    dockerfilePath: Dockerfile
+    env: 
+      LOG_LEVEL: info
+    plan: free
+    autoDeploy: true
+    private: true
+    buildCommand: ""
+    startCommand: ""
+    port: 9001
+
+  - type: web
+    name: hotel-v1
+    repo: https://github.com/Jena-Thaipham/BeeTravels
+    branch: main
+    rootDir: src/services/hotel-v1
+    dockerfilePath: Dockerfile
+    env:
+      LOG_LEVEL: info
+    plan: free
+    autoDeploy: true
+    private: true
+    buildCommand: ""
+    startCommand: ""
+    port: 9002
+
+  - type: web
+    name: carrental-v1
+    repo: https://github.com/Jena-Thaipham/BeeTravels
+    branch: main
+    rootDir: src/services/carrental-v1
+    dockerfilePath: Dockerfile
+    env:
+      LOG_LEVEL: info
+    plan: free
+    autoDeploy: true
+    private: true
+    buildCommand: ""
+    startCommand: ""
+    port: 9003
+
+  - type: web
+    name: ui
+    repo: https://github.com/Jena-Thaipham/BeeTravels
+    branch: main
+    rootDir: src/services/ui
+    dockerfilePath: Dockerfile
+    env:
+      NODE_ENV: production
+      DESTINATION_URL: https://destination-v1.onrender.com
+      HOTEL_URL: https://hotel-v1.onrender.com
+      CAR_URL: https://carrental-v1.onrender.com
+      LOG_LEVEL: info
+    plan: free
+    autoDeploy: true
+    private: false
+    buildCommand: ""
+    startCommand: ""
+    port: 9000
